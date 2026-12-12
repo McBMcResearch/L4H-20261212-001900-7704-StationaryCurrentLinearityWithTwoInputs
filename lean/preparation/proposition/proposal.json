@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(X,E,r)$ be a finite weighted directed graph for a continuous-time Markov chain. Choose two distinct reversible edges $e_1$ and $e_2$ and fix a forward orientation for each. Write $r_i=(r(+e_i),r(-e_i))$ for the two rates on input edge $e_i$. Vary all four input rates independently over $(0,\\infty)$ and keep all other rates fixed.",
+      "id": "finite-oriented-network",
+      "lean_fragment": "    ∀ (n : ℕ) (baseRate : Fin n × Fin n → ℝ)\n        (inputOne inputTwo output : Fin n × Fin n),\n      let reverse (edge : Fin n × Fin n) : Fin n × Fin n := (edge.2, edge.1)\n      (∀ edge, 0 ≤ baseRate edge) →\n      inputOne.1 ≠ inputOne.2 →\n      inputTwo.1 ≠ inputTwo.2 →\n      inputOne ≠ inputTwo →\n      inputOne ≠ reverse inputTwo →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After deleting both orientations of both input edges, the remaining transition graph is irreducible. There is still a directed path of positive rates between every ordered pair of vertices. The input edges are distinct unordered pairs of distinct vertices. The rate of each present arc is positive, and missing arcs are represented by zero rates.",
+      "id": "deleted-background",
+      "lean_fragment": "      baseRate inputOne = 0 →\n      baseRate (reverse inputOne) = 0 →\n      baseRate inputTwo = 0 →\n      baseRate (reverse inputTwo) = 0 →\n      (∀ x y, Relation.ReflTransGen (fun a b => 0 < baseRate (a, b)) x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(X,E,r)$ be a finite weighted directed graph for a continuous-time Markov chain. Choose two distinct reversible edges $e_1$ and $e_2$ and fix a forward orientation for each. Write $r_i=(r(+e_i),r(-e_i))$ for the two rates on input edge $e_i$. Vary all four input rates independently over $(0,\\infty)$ and keep all other rates fixed.",
+      "id": "four-variable-rates",
+      "lean_fragment": "        ∀ (forwardOne backwardOne forwardTwo backwardTwo : ℝ),\n          0 < forwardOne → 0 < backwardOne → 0 < forwardTwo → 0 < backwardTwo →\n          let rate (edge : Fin n × Fin n) : ℝ :=\n            if edge = inputOne then forwardOne\n            else if edge = reverse inputOne then backwardOne\n            else if edge = inputTwo then forwardTwo\n            else if edge = reverse inputTwo then backwardTwo\n            else baseRate edge",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice of rates, let $\\tau_x$ be the sum, over the spanning trees directed toward $x$, of the products of their arc rates. The stationary probability is $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$. With $s(+f)$ and $s(-f)$ denoting the sources of the forward and reverse arcs of a reversible edge $f$, its stationary current is",
+      "id": "rooted-tree-weight",
+      "lean_fragment": "          let treeWeight (root : Fin n) : ℝ :=\n            Finset.sum\n              (Finset.univ.filter (fun parent : Fin n → Fin n =>\n                parent root = root ∧\n                (∀ vertex, vertex ≠ root → 0 < rate (vertex, parent vertex)) ∧\n                ∀ vertex, ∃ steps : ℕ, parent^[steps] vertex = root))\n              (fun parent => Finset.prod (Finset.univ.erase root)\n                (fun vertex => rate (vertex, parent vertex)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice of rates, let $\\tau_x$ be the sum, over the spanning trees directed toward $x$, of the products of their arc rates. The stationary probability is $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$. With $s(+f)$ and $s(-f)$ denoting the sources of the forward and reverse arcs of a reversible edge $f$, its stationary current is",
+      "id": "stationary-probability",
+      "lean_fragment": "          let probability (vertex : Fin n) : ℝ :=\n            treeWeight vertex / Finset.sum Finset.univ treeWeight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice of rates, let $\\tau_x$ be the sum, over the spanning trees directed toward $x$, of the products of their arc rates. The stationary probability is $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$. With $s(+f)$ and $s(-f)$ denoting the sources of the forward and reverse arcs of a reversible edge $f$, its stationary current is\n$$\nj_f=r(+f)p_{s(+f)}-r(-f)p_{s(-f)}.\n$$\nFor every such network, every choice of input edges and orientations, and every other reversible output edge $e$ with a chosen orientation, do there exist real coefficients $\\mu_e^0,\\mu_e^1,\\mu_e^2$ such that",
+      "id": "signed-current-and-output",
+      "lean_fragment": "          let current (edge : Fin n × Fin n) : ℝ :=\n            rate edge * probability edge.1 - rate (reverse edge) * probability edge.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such network, every choice of input edges and orientations, and every other reversible output edge $e$ with a chosen orientation, do there exist real coefficients $\\mu_e^0,\\mu_e^1,\\mu_e^2$ such that\n$$\nj_e(r_1,r_2)=\\mu_e^0+\\mu_e^1j_{e_1}(r_1,r_2)+\\mu_e^2j_{e_2}(r_1,r_2)\n$$\nfor all four positive input rates simultaneously? The coefficients may depend on the graph, the fixed rates, and the selected edges and orientations.",
+      "id": "uniform-affine-law",
+      "lean_fragment": "      output.1 ≠ output.2 →\n      0 < baseRate output →\n      0 < baseRate (reverse output) →\n      ∃ offset slopeOne slopeTwo : ℝ,\n        ∀ (forwardOne backwardOne forwardTwo backwardTwo : ℝ),\n          0 < forwardOne → 0 < backwardOne → 0 < forwardTwo → 0 < backwardTwo →\n          let rate (edge : Fin n × Fin n) : ℝ :=\n            if edge = inputOne then forwardOne\n            else if edge = reverse inputOne then backwardOne\n            else if edge = inputTwo then forwardTwo\n            else if edge = reverse inputTwo then backwardTwo\n            else baseRate edge\n          let treeWeight (root : Fin n) : ℝ :=\n            Finset.sum\n              (Finset.univ.filter (fun parent : Fin n → Fin n =>\n                parent root = root ∧\n                (∀ vertex, vertex ≠ root → 0 < rate (vertex, parent vertex)) ∧\n                ∀ vertex, ∃ steps : ℕ, parent^[steps] vertex = root))\n              (fun parent => Finset.prod (Finset.univ.erase root)\n                (fun vertex => rate (vertex, parent vertex)))\n          let probability (vertex : Fin n) : ℝ :=\n            treeWeight vertex / Finset.sum Finset.univ treeWeight\n          let current (edge : Fin n × Fin n) : ℝ :=\n            rate edge * probability edge.1 - rate (reverse edge) * probability edge.2\n          current output = offset + slopeOne * current inputOne + slopeTwo * current inputTwo",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad1a3ba3328a699f7f4a8e01358072b4ffcc1a37",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses sums of directed spanning tree weights to define stationary probabilities and signed currents. It fixes the background and the edge orientations before asking for an intercept and two slopes that work for every positive choice of the four input rates.",
+      "credit": "Matteo Polettini, Pedro E. Harunari, Sara Dal Cengio, and Vivien Lecomte proposed lifting the technical conditions from their two input current relation in the first version of their July 2024 preprint. They credit their earlier joint work for the single input law.",
+      "motivation": "Changing the rates in both directions on two transitions can change stationary currents throughout a network. The question asks whether the two input currents determine each other reversible edge current by a single affine law across all positive input rates.",
+      "statement": "Let $G=(X,E,r)$ be a finite weighted directed graph for a continuous-time Markov chain. Choose two distinct reversible edges $e_1$ and $e_2$ and fix a forward orientation for each. Write $r_i=(r(+e_i),r(-e_i))$ for the two rates on input edge $e_i$. Vary all four input rates independently over $(0,\\infty)$ and keep all other rates fixed.\n\nFor each choice of rates, let $\\tau_x$ be the sum, over the spanning trees directed toward $x$, of the products of their arc rates. The stationary probability is $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$. With $s(+f)$ and $s(-f)$ denoting the sources of the forward and reverse arcs of a reversible edge $f$, its stationary current is\n$$\nj_f=r(+f)p_{s(+f)}-r(-f)p_{s(-f)}.\n$$\nFor every such network, every choice of input edges and orientations, and every other reversible output edge $e$ with a chosen orientation, do there exist real coefficients $\\mu_e^0,\\mu_e^1,\\mu_e^2$ such that\n$$\nj_e(r_1,r_2)=\\mu_e^0+\\mu_e^1j_{e_1}(r_1,r_2)+\\mu_e^2j_{e_2}(r_1,r_2)\n$$\nfor all four positive input rates simultaneously? The coefficients may depend on the graph, the fixed rates, and the selected edges and orientations.",
+      "title": "Affine dependence of stationary currents on two controlled currents"
+    },
+    "zh": {
+      "contribution": "形式化用指向各根的生成树权重之和定义稳态概率及有向电流。它先固定背景速率和边的方向，再要求同一个截距与两个斜率对四个输入速率的全部正值成立。",
+      "credit": "Matteo Polettini、Pedro E. Harunari、Sara Dal Cengio 和 Vivien Lecomte 在二〇二四年七月预印本第一版提出去除双输入关系推导中的技术条件。他们将单输入定律归于四人此前的合著工作。",
+      "motivation": "同时调节两条转移边的正反向速率会改变网络中的稳态电流。原文询问，在四个输入速率的所有正值下，能否通过同一个仿射关系由两个输入电流确定每条其他可逆边的电流。",
+      "statement": "设 $G=(X,E,r)$ 是一个连续时间马尔可夫链的有限带权有向转移图。选取两条不同的可逆边 $e_1$ 和 $e_2$，并分别固定其正向。记 $r_i=(r(+e_i),r(-e_i))$ 为输入边 $e_i$ 的两个方向的速率。四个输入速率各自在 $(0,\\infty)$ 中独立变化，其余速率固定。\n\n对每组速率，令 $\\tau_x$ 为所有指向根 $x$ 的生成树的权重之和，每棵树的权重为其弧速率之积。稳态概率为 $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$。对一条可逆边 $f$，记 $s(+f)$ 和 $s(-f)$ 为正向弧和反向弧的起点，其稳态电流为\n$$\nj_f=r(+f)p_{s(+f)}-r(-f)p_{s(-f)}.\n$$\n对每个满足条件的网络、每种输入边及其方向的选择，以及每条选定方向的其他可逆输出边 $e$，是否存在实系数 $\\mu_e^0,\\mu_e^1,\\mu_e^2$，使得同一组系数对四个正输入速率的所有取值都满足\n$$\nj_e(r_1,r_2)=\\mu_e^0+\\mu_e^1j_{e_1}(r_1,r_2)+\\mu_e^2j_{e_2}(r_1,r_2)?\n$$\n系数可以依赖于图、固定速率以及所选的边和方向。",
+      "title": "两个输入电流控制下的稳态电流仿射关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001900-7704-StationaryCurrentLinearityWithTwoInputs",
+  "review_scope": {
+    "boundary_cases": "A fixed reversible output necessarily differs from both inputs because the four input arcs have zero background rate. If an input current is taken as output, the corresponding unit slope and zero intercept give the law. Self loops have no effect on paths between distinct vertices or rooted trees.",
+    "correspondence": {
+      "conclusion": "For every other oriented reversible edge there are three real coefficients, fixed across the four independently variable rates, expressing that edge current as an affine combination of the two input currents.",
+      "correspondence": "The target uses ordered pairs, a cycle free parent map toward each root, normalized tree weight, and the forward flux minus the reverse flux. The three real coefficient binders precede the four universal rate binders.",
+      "definitions": "The paper uses positive rates on present ordered arcs, oriented pairs for signed currents, and spanning trees directed to a root. Equations Nineteen and Twenty-one give the signed flux and tree normalization used in the target.",
+      "hypotheses": "The finite background is strongly connected on positive directed arcs after removing both orientations of each selected edge. The two input edges are distinct and reversible, their four restored rates are positive, and other rates remain fixed.",
+      "reviewer": "site-review-yLniVMzwtkYH_d31aAdhO78LZW63QGJvtr50WEK9-Xk",
+      "scope": "The registration captures the unrestricted two input current question of the first preprint version. The earlier single input law, the spanning tree dimension conjecture and the suggested group structure have separate conclusions.",
+      "source_statement": "The final contribution paragraph on page two proposes lifting technical conditions from mutual linearity of three stationary currents. Section Three, subsection Two, states the affine law and the removal condition on pages sixteen to seventeen."
+    },
+    "dependencies": "The proposition is self contained in Mathlib with explicit finite sums and products, directed reachability and real arithmetic. The matrix tree theorem identifies the normalized weights with stationary probabilities. The source rank argument is historical context for the question.",
+    "domains": "Finite vertex sets may be labeled by finite indices. Missing arcs have zero rate and present arcs have positive real rate. Controlled variables range separately over all strictly positive real rates, and the three coefficients range over all reals.",
+    "nonvacuity": "A bidirectional four vertex cycle with all its rates equal to one supplies a strongly connected background. Its two diagonals may be controlled and any oriented cycle edge serves as an output.",
+    "preparer": "site-publication-ad1a3ba3328a699f7f4a8e01358072b4ffcc1a37",
+    "reviewer": "site-review-yLniVMzwtkYH_d31aAdhO78LZW63QGJvtr50WEK9-Xk",
+    "source_sha256": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7",
+    "target_digest": "6ff30110a326a660a6bd2ef4e9c9313ec5cdba0f1c7c5d540fc9b5f2768f2fa7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Polettini",
+      "Pedro E. Harunari",
+      "Sara Dal Cengio",
+      "Vivien Lecomte"
+    ],
+    "locator": "Final contribution paragraph of the introduction on page two, and Section Three, subsection Two on pages sixteen and seventeen, Equations Thirty-eight through Forty-two.\n第二页引言末部关于研究贡献的段落，以及第十六至十七页第三节第二小节，式三十八至四十二。",
+    "path": "README.md",
+    "prior_credit": "Polettini, Harunari, Dal Cengio, and Lecomte rederive the single-input law in Section Two, subsection Five, crediting their earlier paper on mutual linearity. Their two-input discussion invokes speculative rank assumptions and leaves their removal open.\nPolettini、Harunari、Dal Cengio 和 Lecomte 在第二节第五小节重证了他们早先论文中的单输入仿射关系。他们对双输入情形的推导采用推测性的秩条件，并留下了去除这些条件的问题。",
+    "revision": "ad1a3ba3328a699f7f4a8e01358072b4ffcc1a37",
+    "sha256": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7"
+  },
+  "source_digest": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7",
+  "sources": {
+    "README.md": {
+      "sha256": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (baseRate : Fin n × Fin n → ℝ)\n        (inputOne inputTwo output : Fin n × Fin n),\n      let reverse (edge : Fin n × Fin n) : Fin n × Fin n := (edge.2, edge.1)\n      (∀ edge, 0 ≤ baseRate edge) →\n      inputOne.1 ≠ inputOne.2 →\n      inputTwo.1 ≠ inputTwo.2 →\n      inputOne ≠ inputTwo →\n      inputOne ≠ reverse inputTwo →\n      baseRate inputOne = 0 →\n      baseRate (reverse inputOne) = 0 →\n      baseRate inputTwo = 0 →\n      baseRate (reverse inputTwo) = 0 →\n      (∀ x y, Relation.ReflTransGen (fun a b => 0 < baseRate (a, b)) x y) →\n      output.1 ≠ output.2 →\n      0 < baseRate output →\n      0 < baseRate (reverse output) →\n      ∃ offset slopeOne slopeTwo : ℝ,\n        ∀ (forwardOne backwardOne forwardTwo backwardTwo : ℝ),\n          0 < forwardOne → 0 < backwardOne → 0 < forwardTwo → 0 < backwardTwo →\n          let rate (edge : Fin n × Fin n) : ℝ :=\n            if edge = inputOne then forwardOne\n            else if edge = reverse inputOne then backwardOne\n            else if edge = inputTwo then forwardTwo\n            else if edge = reverse inputTwo then backwardTwo\n            else baseRate edge\n          let treeWeight (root : Fin n) : ℝ :=\n            Finset.sum\n              (Finset.univ.filter (fun parent : Fin n → Fin n =>\n                parent root = root ∧\n                (∀ vertex, vertex ≠ root → 0 < rate (vertex, parent vertex)) ∧\n                ∀ vertex, ∃ steps : ℕ, parent^[steps] vertex = root))\n              (fun parent => Finset.prod (Finset.univ.erase root)\n                (fun vertex => rate (vertex, parent vertex)))\n          let probability (vertex : Fin n) : ℝ :=\n            treeWeight vertex / Finset.sum Finset.univ treeWeight\n          let current (edge : Fin n × Fin n) : ℝ :=\n            rate edge * probability edge.1 - rate (reverse edge) * probability edge.2\n          current output = offset + slopeOne * current inputOne + slopeTwo * current inputTwo\n",
+    "state": "preparing",
+    "target_digest": "6ff30110a326a660a6bd2ef4e9c9313ec5cdba0f1c7c5d540fc9b5f2768f2fa7"
+  },
+  "target_id": "proposition"
+}

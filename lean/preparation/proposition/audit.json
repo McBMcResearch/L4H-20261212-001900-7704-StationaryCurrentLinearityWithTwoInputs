@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two input edges may share an endpoint. Sizes with too few vertices to satisfy the pair conditions contribute no admissible configuration.",
+      "clause": "finite-oriented-network",
+      "conclusion": "The requested affine relation uses the chosen oriented currents for each admissible network and each ordered choice of input and output orientations.",
+      "definitions": "A vertex set labeled by finite indices represents any finite set. An ordered pair is an arc, and reversing its two endpoints exchanges its orientation.",
+      "dependencies": "The representation uses finite vertex labels, ordered pairs and reversal. Section Two, subsection One uses ordered couples of vertices for arcs.",
+      "hypotheses": "Nonnegative background values represent missing arcs by zero and present arcs by positive values. The input pairs have distinct endpoints and differ up to reversal.",
+      "nonvacuity": "The diagonals of a bidirectional cycle on four vertices form two different unordered input pairs with different endpoints.",
+      "quantifiers": "The finite vertex count, real background rate function, two input orientations and output orientation are universally fixed at the start.",
+      "scope_and_credit": "The four source authors choose two arbitrary reversible input edges in Section Three, subsection Two, subject to the deletion condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero step path serves the equal endpoint case. Positive self loops do not change reachability between distinct vertices.",
+      "clause": "deleted-background",
+      "conclusion": "The fixed rate graph supplies the connectivity hypothesis for the output law, and restoring the four positive rates retains this connectivity.",
+      "definitions": "The reflexive transitive closure of positive directed transitions is the existence of a finite directed path, including a zero step path at a vertex.",
+      "dependencies": "The positivity relation and its reflexive transitive closure implement the directed path definition in Section Two, subsection One.",
+      "hypotheses": "All four controlled arcs have zero background rates, and the positive background arcs must form an irreducible directed transition graph.",
+      "nonvacuity": "The bidirectional cycle on four vertices retains directed paths between every ordered pair after its two diagonals are removed.",
+      "quantifiers": "The reachability condition covers every ordered pair of vertices in the fixed background with both orientations of both inputs removed.",
+      "scope_and_credit": "The formulation reads the authors' requirement that removal not disconnect the transition graph using their earlier definition of directed irreducibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rate zero is used for the removed arcs in the background. The evaluated current law uses positive rates, including choices with equal rates in a pair.",
+      "clause": "four-variable-rates",
+      "conclusion": "The one affine equality must hold for every choice of the two positive input rate pairs on the fixed network.",
+      "definitions": "Each rate pair consists of the rate of the reference arc and its reverse, and the updated rate function substitutes those four values.",
+      "dependencies": "The branch order implements the four substitutions. The paper uses both orientations and carries forward its fixed background convention from Section Two, subsection Five.",
+      "hypotheses": "All inputs and reverses are distinct by the endpoint and edge conditions. Their restoration is positive while every other rate uses the fixed background.",
+      "nonvacuity": "All four restored rates may be set to one, and they can be varied independently on the same four vertex background.",
+      "quantifiers": "The four positive real input rates vary separately and universally after the background, orientations, output and coefficient triple are fixed.",
+      "scope_and_credit": "Equation Thirty-eight of the four authors depends on both rate pairs. Its preceding and following prose ties the question to two arbitrarily selected input edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed point at the root gives a zero step path there and contributes no root self loop or extra factor to the product.",
+      "clause": "rooted-tree-weight",
+      "conclusion": "Each summand equals the product of the directed tree arc rates, and their sum is exactly the unconditioned rooted tree polynomial.",
+      "definitions": "Every nonroot has one positive outgoing arc and reaches the root by iterating the parent. Fixing the root gives one map per directed tree. The product uses the nonroot vertices.",
+      "dependencies": "Finite sums over parent maps and finite products over nonroot vertices encode the unconditioned tree polynomial in Section Two, subsection One.",
+      "hypotheses": "The tree uses only arcs with positive updated rates. A self parent is permitted as the root marker and is excluded at every other vertex by the reachability condition.",
+      "nonvacuity": "In a finite strongly connected positive arc graph, shortest directed paths to a root give parent choices with decreasing distance, hence a tree of positive weight.",
+      "quantifiers": "For each choice of rates and each root, the construction sums over all finite parent functions satisfying the rooted tree conditions.",
+      "scope_and_credit": "The authors define trees directed along the unique paths to their roots and define the unconditioned weight by summing the products of arc rates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each root has a positive weight under the hypotheses, so the total weight is positive and the real division is well defined.",
+      "clause": "stationary-probability",
+      "conclusion": "The quotient supplies the normalized vertex probabilities that enter both the output current and the two input currents.",
+      "definitions": "The stationary probability at a vertex is its rooted tree weight divided by the sum of all rooted tree weights.",
+      "dependencies": "Equation Twenty-one states the Markov chain matrix tree theorem as the normalization used here. The Lean proposition implements the quotient directly.",
+      "hypotheses": "The fixed strong connectivity persists when inputs are restored, and the chosen edges guarantee a nonempty finite vertex set.",
+      "nonvacuity": "The four vertex cycle with positive arc rates has a positive rooted spanning tree for every root and a positive total weight.",
+      "quantifiers": "Each vertex receives its stationary probability for the same updated rate choice, and the denominator sums the tree weights over all vertices.",
+      "scope_and_credit": "The authors use the normalized tree polynomial in Section Two, subsection Five, and carry that normalization into the two input current formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing the reference orientation negates the current. Choosing an input itself as output would give the affine identity by the corresponding unit coefficient.",
+      "clause": "signed-current-and-output",
+      "conclusion": "The current used in the affine identity has exactly the signed forward flux minus reverse flux orientation given in Equation Nineteen.",
+      "definitions": "The forward rate multiplies the probability at the forward arc source, and the reverse rate multiplies the probability at the reverse arc source. The former flux is reduced by the latter.",
+      "dependencies": "Both probabilities use the common tree normalization. The source endpoints are the first and second coordinates of the oriented edge, respectively.",
+      "hypotheses": "Lines nineteen through twenty-one require a nonloop output with both fixed rates positive. The four zero background values ensure that this output differs from either input pair.",
+      "nonvacuity": "Any oriented edge on the bidirectional four vertex cycle can supply the fixed output while both diagonals are used as inputs.",
+      "quantifiers": "The current expression is applied to each selected oriented edge. The theorem quantifies over every admissible reversible output orientation.",
+      "scope_and_credit": "The registered observable follows the authors' definition for a pair of reverse arcs in Equations Nineteen and Forty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original law asks for existence, so the coefficients are allowed to vanish and no uniqueness or extra rank condition is required.",
+      "clause": "uniform-affine-law",
+      "conclusion": "The target asks whether a single affine equality holds over all positive rate choices for each fixed setting. Its positive statement is the proposed identity.",
+      "definitions": "The right side is an intercept plus one coefficient times each of the two signed input currents, all evaluated at the same restored rate function.",
+      "dependencies": "The source argument uses the two pin span calculation and a further speculative full rank assertion. The frozen statement asks whether the identity follows from the displayed admissibility conditions.",
+      "hypotheses": "Only the fixed network and oriented edges, their admissibility, and the four positivity conditions are used by the target for Equation Thirty-eight.",
+      "nonvacuity": "The strongly connected cycle background and the two controlled diagonals support a fixed output and all positive quadruples, so the statement has genuine instances.",
+      "quantifiers": "The three existential real coefficients on line twenty-two precede the universal four rate variables on lines twenty-three and twenty-four, within the quantification over networks and oriented edges.",
+      "scope_and_credit": "Polettini, Harunari, Dal Cengio and Lecomte suggest lifting technical conditions from Equation Thirty-eight. Their separate rank conjecture and the earlier single input theorem have different conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93bca4c58520cbb89a4888a1301e9172e4841d996ba8bc32a0bdcdb31422f071",
+  "repository": "lean4human/L4H-20261212-001900-7704-StationaryCurrentLinearityWithTwoInputs",
+  "reviewer_operation": "site-review-yLniVMzwtkYH_d31aAdhO78LZW63QGJvtr50WEK9-Xk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions specify the entire question in Equation Thirty-eight with the arbitrary edge choice and deletion condition immediately following it. Equations Nineteen and Twenty-one supply the current and stationary probability definitions, and Section Two, subsection One, supplies the directed path and tree conventions. The preprint introduction proposes lifting technical conditions from the two input law, so the frozen question quantifies over every admissible fixed background and all four positive rate values, using one coefficient triple. The nearby dimension conjecture and the earlier single input theorem have their own statements.",
+  "source_digest": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7",
+  "target_id": "proposition"
+}

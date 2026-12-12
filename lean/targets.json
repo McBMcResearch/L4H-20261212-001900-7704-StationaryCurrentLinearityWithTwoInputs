@@ -24,6 +24,30 @@
           "value": "这个问题考察同时改变两条输入边的正反向转移速率时，能否用同一个仿射关系由两个实测输入电流确定每条输出边的稳态电流。"
         }
       },
+      "review": {
+        "boundary_cases": "A fixed reversible output necessarily differs from both inputs because the four input arcs have zero background rate. If an input current is taken as output, the corresponding unit slope and zero intercept give the law. Self loops have no effect on paths between distinct vertices or rooted trees.",
+        "correspondence": {
+          "conclusion": "For every other oriented reversible edge there are three real coefficients, fixed across the four independently variable rates, expressing that edge current as an affine combination of the two input currents.",
+          "correspondence": "The target uses ordered pairs, a cycle free parent map toward each root, normalized tree weight, and the forward flux minus the reverse flux. The three real coefficient binders precede the four universal rate binders.",
+          "definitions": "The paper uses positive rates on present ordered arcs, oriented pairs for signed currents, and spanning trees directed to a root. Equations Nineteen and Twenty-one give the signed flux and tree normalization used in the target.",
+          "hypotheses": "The finite background is strongly connected on positive directed arcs after removing both orientations of each selected edge. The two input edges are distinct and reversible, their four restored rates are positive, and other rates remain fixed.",
+          "reviewer": "site-review-yLniVMzwtkYH_d31aAdhO78LZW63QGJvtr50WEK9-Xk",
+          "scope": "The registration captures the unrestricted two input current question of the first preprint version. The earlier single input law, the spanning tree dimension conjecture and the suggested group structure have separate conclusions.",
+          "source_statement": "The final contribution paragraph on page two proposes lifting technical conditions from mutual linearity of three stationary currents. Section Three, subsection Two, states the affine law and the removal condition on pages sixteen to seventeen."
+        },
+        "dependencies": "The proposition is self contained in Mathlib with explicit finite sums and products, directed reachability and real arithmetic. The matrix tree theorem identifies the normalized weights with stationary probabilities. The source rank argument is historical context for the question.",
+        "domains": "Finite vertex sets may be labeled by finite indices. Missing arcs have zero rate and present arcs have positive real rate. Controlled variables range separately over all strictly positive real rates, and the three coefficients range over all reals.",
+        "evidence": {
+          "audit_sha256": "65c01745350d6e950a2b713a32b9297551907b2110463bfd38c060da6c51ad28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93bca4c58520cbb89a4888a1301e9172e4841d996ba8bc32a0bdcdb31422f071"
+        },
+        "nonvacuity": "A bidirectional four vertex cycle with all its rates equal to one supplies a strongly connected background. Its two diagonals may be controlled and any oriented cycle edge serves as an output.",
+        "preparer": "site-publication-ad1a3ba3328a699f7f4a8e01358072b4ffcc1a37",
+        "reviewer": "site-review-yLniVMzwtkYH_d31aAdhO78LZW63QGJvtr50WEK9-Xk",
+        "source_sha256": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7",
+        "target_digest": "6ff30110a326a660a6bd2ef4e9c9313ec5cdba0f1c7c5d540fc9b5f2768f2fa7"
+      },
       "source": {
         "authors": [
           "Matteo Polettini",
@@ -37,7 +61,7 @@
         "revision": "ad1a3ba3328a699f7f4a8e01358072b4ffcc1a37",
         "sha256": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ff30110a326a660a6bd2ef4e9c9313ec5cdba0f1c7c5d540fc9b5f2768f2fa7"
     }
   }
