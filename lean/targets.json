@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001900-7704-StationaryCurrentLinearityWithTwoInputs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(X,E,r)$ be a finite weighted directed graph for a continuous-time Markov chain. Choose two distinct reversible edges $e_1$ and $e_2$ and fix a forward orientation for each. Write $r_i=(r(+e_i),r(-e_i))$ for the two rates on input edge $e_i$. Vary all four input rates independently over $(0,\\infty)$ and keep all other rates fixed.\n\nFor each choice of rates, let $\\tau_x$ be the sum, over the spanning trees directed toward $x$, of the products of their arc rates. The stationary probability is $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$. With $s(+f)$ and $s(-f)$ denoting the sources of the forward and reverse arcs of a reversible edge $f$, its stationary current is\n$$\nj_f=r(+f)p_{s(+f)}-r(-f)p_{s(-f)}.\n$$\nFor every such network, every choice of input edges and orientations, and every other reversible output edge $e$ with a chosen orientation, do there exist real coefficients $\\mu_e^0,\\mu_e^1,\\mu_e^2$ such that\n$$\nj_e(r_1,r_2)=\\mu_e^0+\\mu_e^1j_{e_1}(r_1,r_2)+\\mu_e^2j_{e_2}(r_1,r_2)\n$$\nfor all four positive input rates simultaneously? The coefficients may depend on the graph, the fixed rates, and the selected edges and orientations.",
+          "title": "Affine dependence of stationary currents on two controlled currents",
+          "value": "The question asks whether two measured input currents determine each output current through a single affine law across simultaneous changes in both forward and reverse transition rates."
+        },
+        "zh": {
+          "statement": "设 $G=(X,E,r)$ 是一个连续时间马尔可夫链的有限带权有向转移图。选取两条不同的可逆边 $e_1$ 和 $e_2$，并分别固定其正向。记 $r_i=(r(+e_i),r(-e_i))$ 为输入边 $e_i$ 的两个方向的速率。四个输入速率各自在 $(0,\\infty)$ 中独立变化，其余速率固定。\n\n对每组速率，令 $\\tau_x$ 为所有指向根 $x$ 的生成树的权重之和，每棵树的权重为其弧速率之积。稳态概率为 $p_x=\\tau_x/\\sum_{y\\in X}\\tau_y$。对一条可逆边 $f$，记 $s(+f)$ 和 $s(-f)$ 为正向弧和反向弧的起点，其稳态电流为\n$$\nj_f=r(+f)p_{s(+f)}-r(-f)p_{s(-f)}.\n$$\n对每个满足条件的网络、每种输入边及其方向的选择，以及每条选定方向的其他可逆输出边 $e$，是否存在实系数 $\\mu_e^0,\\mu_e^1,\\mu_e^2$，使得同一组系数对四个正输入速率的所有取值都满足\n$$\nj_e(r_1,r_2)=\\mu_e^0+\\mu_e^1j_{e_1}(r_1,r_2)+\\mu_e^2j_{e_2}(r_1,r_2)?\n$$\n系数可以依赖于图、固定速率以及所选的边和方向。",
+          "title": "两个输入电流控制下的稳态电流仿射关系",
+          "value": "这个问题考察同时改变两条输入边的正反向转移速率时，能否用同一个仿射关系由两个实测输入电流确定每条输出边的稳态电流。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Polettini",
+          "Pedro E. Harunari",
+          "Sara Dal Cengio",
+          "Vivien Lecomte"
+        ],
+        "locator": "Final contribution paragraph of the introduction on page two, and Section Three, subsection Two on pages sixteen and seventeen, Equations Thirty-eight through Forty-two.\n第二页引言末部关于研究贡献的段落，以及第十六至十七页第三节第二小节，式三十八至四十二。",
+        "path": "README.md",
+        "prior_credit": "Polettini, Harunari, Dal Cengio, and Lecomte rederive the single-input law in Section Two, subsection Five, crediting their earlier paper on mutual linearity. Their two-input discussion invokes speculative rank assumptions and leaves their removal open.\nPolettini、Harunari、Dal Cengio 和 Lecomte 在第二节第五小节重证了他们早先论文中的单输入仿射关系。他们对双输入情形的推导采用推测性的秩条件，并留下了去除这些条件的问题。",
+        "revision": "ad1a3ba3328a699f7f4a8e01358072b4ffcc1a37",
+        "sha256": "ed80aec0b1d80ff175a44e246d83eb4b441cda3c32e6e1a2d325b4242049c6c7"
+      },
+      "state": "preparing",
+      "target_digest": "6ff30110a326a660a6bd2ef4e9c9313ec5cdba0f1c7c5d540fc9b5f2768f2fa7"
+    }
+  }
 }
